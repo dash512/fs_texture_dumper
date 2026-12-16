@@ -1,7 +1,7 @@
 use std::env;
 use std::path::{Path, PathBuf};
 
-unsafe fn process(menu_path: &Path, output_dir: &Path, sprites: bool, format: ImageFormat) -> Result<(), ferrisouls::errors::ferrisoulsError> {
+unsafe fn process(menu_path: &Path, output_dir: &Path, sprites: bool, format: ImageFormat) -> Result<(), ferrisouls::errors::FerrisoulsError> {
     use ferrisouls::{binary::IO, binders::Binder};
     use ferrisouls::formats::{tpf::{TPF, TPFTexture}, sblyt::{Layout, LayoutBinder}};
     use ferrisouls::textures::{image, dds::DDS};
