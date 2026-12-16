@@ -12,11 +12,11 @@ unsafe fn process(menu_path: &Path, output_dir: &Path, sprites: bool, format: Im
     std::fs::create_dir_all(output_dir)?;
 
     let tpfs = files::get_files_by(
-        menu_path.to_path_buf(),
+        menu_path,
         |s| s.ends_with(".tpf") || s.ends_with(".tpf.dcx")
     );
     let sblyts = files::get_files_by(
-        menu_path.to_path_buf(),
+        menu_path,
         |s| s.contains(".sblytbnd")
     );
 
