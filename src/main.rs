@@ -1,13 +1,13 @@
 use std::env;
 use std::path::{Path, PathBuf};
 
-unsafe fn process(menu_path: &Path, output_dir: &Path, sprites: bool, format: ImageFormat) -> Result<(), Ferrisouls::errors::FerrisoulsError> {
-    use Ferrisouls::{binary::IO, binders::Binder};
-    use Ferrisouls::formats::{tpf::{TPF, TPFTexture}, sblyt::{Layout, LayoutBinder}};
-    use Ferrisouls::textures::{image, dds::DDS};
-    use Ferrisouls::files;
+unsafe fn process(menu_path: &Path, output_dir: &Path, sprites: bool, format: ImageFormat) -> Result<(), ferrisouls::errors::ferrisoulsError> {
+    use ferrisouls::{binary::IO, binders::Binder};
+    use ferrisouls::formats::{tpf::{TPF, TPFTexture}, sblyt::{Layout, LayoutBinder}};
+    use ferrisouls::textures::{image, dds::DDS};
+    use ferrisouls::files;
 
-    unsafe { Ferrisouls::oodle::auto_oodle().unwrap(); }
+    unsafe { ferrisouls::oodle::auto_oodle().unwrap(); }
 
     std::fs::create_dir_all(output_dir)?;
 
@@ -92,8 +92,8 @@ unsafe fn process(menu_path: &Path, output_dir: &Path, sprites: bool, format: Im
     Ok(())
 }
 
-use Ferrisouls::textures::dxgi::DxgiFormat;
-use Ferrisouls::textures::image::ImageFormat;
+use ferrisouls::textures::dxgi::DxgiFormat;
+use ferrisouls::textures::image::ImageFormat;
 
 fn parse_format(s: &str) -> Option<ImageFormat> {
     match s.to_ascii_lowercase().as_str() {
